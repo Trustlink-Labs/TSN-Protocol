@@ -3,6 +3,13 @@ title: "Service API boundaries"
 description: "Actual application ingress, worker interfaces, schemas, authorization and errors."
 ---
 
+## Local Node request/reply transport
+
+Receiver stores encrypted application and native authorization requests; the local Node initiates authenticated outbound sync, claim, renewal and completion. Existing Node handlers execute in-process and return attested encrypted replies. Public application requests target Receiver `/node/<path>`; Receiver `/intents` retains the authenticated Node ingress contract. No public Node listener or Receiver-to-Node URL fallback is used.
+
+Pending requests return HTTP 503 `NODE_RELAY_PENDING` with `x-tsn-relay-id`. Reuse that exact request ID and identical method/path/body/authorization to await its result. The SDK permits two such retries; ordinary domain errors, arbitrary 503s and transport failures do not automatically reissue operations. Public requests expire after 120 seconds; native jobs remain fenced to the original Cranker generation and deadline. An accepted reply is distinct from chain confirmation.
+
+
 Node and Receiver expose different HTTP routes. Node is the application facade and verifier; Receiver owns durable work and leases. Construct requests with the [typed SDK helpers](/sdk/payment-guide) and consult the [generated local interface reference](https://github.com/bigdreamsweb3/trustlink-pay/blob/main/docs/laboratory/interface-reference.md) for every discovered route and declared model. The reference parses source without importing a server; it does not publish an invented OpenAPI contract.
 
 ## Node: POST /intents
@@ -96,3 +103,7 @@ Node forwards validated debit ingress to Receiver using its service credential. 
 Debit status also returns `safeToReplace`. This is true only for the exact debit identity with no active leases and either an initial rejection without retained execution attempts or a FAILED attempt with the existing version/commitment-bound finalized nonexecution resolution. XP releases its original private retry request only after a matching CONFIRMED response or this affirmative flag. A bare FAILED/REJECTED label, missing status response or uncertain signed attempt does not authorize replacement. Checking an older completed attempt cannot clear a newer pending debit in the same session.
 
 One debit proof binds both owner balance changes, replay protection and two encrypted Memos. The sender sees outgoing debit and the recipient recovers incoming credit later. Existing deposit-credit requests and their thirteen-input proof are unchanged. Matching deployed binaries, the separate enabled verifier and configured proving artifacts remain prerequisites for live execution; source and offline verification are separate evidence.
+
+## JSON storage boundary
+
+Receiver authoritative records now use a private Cloudflare D1 SQLite Worker, retaining JSON documents, versioned leases and atomic changes. Firebase and its wake-token route are retired; Cranker continues authenticated polling. Local Node still pulls encrypted jobs and keeps bounded metadata/exact replies. The storage token stays only with Receiver/Worker. Missing or corrupt storage fails closed, and signed/open epoch history is not automatically deleted to free space. Hosted deployment and quotas remain separate checks.

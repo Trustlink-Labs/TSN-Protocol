@@ -21,7 +21,7 @@ Inspect the original funding work and signature first. A linked settlement stayi
 
 ## HTTP failures and timeouts
 
-`TsnHttpClient` throws `TSN request failed (<status>): <body>` for non-2xx responses. It does not normalize every server error into a typed exception, impose a generic timeout, retry automatically, or emit lifecycle callbacks. Use the endpoint's actual error shape and your transport policy. A 2xx response identifies accepted work, not confirmed settlement.
+`TsnHttpClient` throws `TSN request failed (<status>): <body>` for non-2xx responses. It does not normalize every server error into a typed exception, impose a generic timeout, retry ordinary errors automatically, or emit lifecycle callbacks. Only HTTP 503 `NODE_RELAY_PENDING` with a valid `x-tsn-relay-id` receives two bounded exact-job retries. Use the endpoint's actual error shape and your transport policy. A 2xx response identifies accepted work, not confirmed settlement.
 
 For a lost response, reconcile the existing payment/work ID before resubmitting. Receiver uses work kind and payload commitment for idempotency and rejects a conflicting body for an existing ID. Do not automatically create a new payment ID after an uncertain funding submission, as that can obscure an already submitted transaction.
 

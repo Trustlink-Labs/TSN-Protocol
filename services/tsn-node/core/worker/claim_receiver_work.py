@@ -17,6 +17,7 @@ class Dependencies(Protocol):
     _process_receiver_work_with_lease: Callable[..., Any]
     logger: Any
     receiver_request: Callable[..., Any]
+    cache_receiver_work: Callable[..., Any]
 
 
 async def claim_receiver_work(node: Dependencies, client: httpx.AsyncClient,
@@ -40,5 +41,6 @@ async def claim_receiver_work(node: Dependencies, client: httpx.AsyncClient,
             str(work.get("payloadCommitment") or ""), int((asyncio.get_running_loop().time() - started) * 1000),
             funding_phase,
         )
+    await node.cache_receiver_work(work)
     await node._process_receiver_work_with_lease(client, headers, work)
     return True
