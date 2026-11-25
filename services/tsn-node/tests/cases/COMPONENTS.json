@@ -2339,6 +2339,30 @@
       "async": false,
       "kind": "test",
       "provenance": "Added November 24 for TIN-Debit; scoped synthetic tests, no historical extraction provenance."
+    },
+    {
+      "component": "cases/funding_queue/functions/test_funding_during_slow_work.py",
+      "name": "test_funding_during_slow_work",
+      "definitionLine": 6,
+      "async": true,
+      "kind": "test",
+      "provenance": "Added November 25 for independent signed-funding workers; synthetic offline regression, no historical extraction provenance."
+    },
+    {
+      "component": "cases/funding_queue/functions/test_wake_before_epoch_close.py",
+      "name": "test_wake_before_epoch_close",
+      "definitionLine": 9,
+      "async": true,
+      "kind": "test",
+      "provenance": "Added November 25 for independent signed-funding workers; synthetic offline regression, no historical extraction provenance."
+    },
+    {
+      "component": "cases/funding_queue/functions/close_slow_epoch.py",
+      "name": "close_slow_epoch",
+      "definitionLine": 4,
+      "async": true,
+      "kind": "fixture-or-support",
+      "provenance": "Added November 25 for independent signed-funding workers; synthetic offline regression, no historical extraction provenance."
     }
   ],
   "mappingBoundary": "Original 231 components and originalTests hashes retain their extraction provenance. newComponents separately records later authored test and fixture functions; source references do not measure execution or branch coverage.",

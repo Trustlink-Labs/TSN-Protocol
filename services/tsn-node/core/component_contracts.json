@@ -4700,7 +4700,7 @@
   {
     "name": "receiver_verification_worker",
     "path": "core/worker/receiver_verification_worker.py",
-    "inputs": "",
+    "inputs": "*, signed_funding_only: bool = False",
     "output": "None",
     "dependencies": [
       "TSN_LOCAL_FLOW_LOGS",
@@ -4711,12 +4711,13 @@
       "_process_receiver_work_with_lease",
       "_receiver_wake_event",
       "logger",
-      "receiver_request"
+      "receiver_request",
+      "_receiver_funding_wake_event"
     ],
     "originalLine": 3247,
     "async": true,
     "runtimeRequired": true,
-    "responsibility": "Receiver verification worker. See the named validation/return operations in its dedicated implementation.",
+    "responsibility": "Drain one event-driven signed-funding or ordinary lane; each retains serial lease renewal, cancellation, bounded retry and signed decisions.",
     "errors": [
       "RuntimeError"
     ],
@@ -4729,7 +4730,8 @@
       "_process_receiver_work_with_lease": "Callable[..., Any]",
       "_receiver_wake_event": "Any",
       "logger": "Any",
-      "receiver_request": "Callable[..., Any]"
+      "receiver_request": "Callable[..., Any]",
+      "_receiver_funding_wake_event": "Any"
     },
     "verification": {
       "status": "DIRECT_TEST_CALL_SOURCE_REFERENCES",
@@ -4913,12 +4915,13 @@
       "is_epoch_due",
       "logger",
       "read_epoch_state",
-      "receiver_verification_worker"
+      "receiver_verification_worker",
+      "_receiver_funding_wake_event"
     ],
     "originalLine": 3349,
     "async": true,
     "runtimeRequired": true,
-    "responsibility": "Lifespan. See the named validation/return operations in its dedicated implementation.",
+    "responsibility": "Initialize the selected store and signing prerequisites, start both Receiver worker lanes, and cancel both and close the store on normal or exceptional shutdown.",
     "errors": [
       "RuntimeError"
     ],
@@ -4938,7 +4941,8 @@
       "is_epoch_due": "Callable[..., Any]",
       "logger": "Any",
       "read_epoch_state": "Callable[..., Any]",
-      "receiver_verification_worker": "Callable[..., Any]"
+      "receiver_verification_worker": "Callable[..., Any]",
+      "_receiver_funding_wake_event": "Any"
     },
     "verification": {
       "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -4958,12 +4962,13 @@
       "close_epoch_task",
       "is_epoch_due",
       "logger",
-      "read_epoch_state"
+      "read_epoch_state",
+      "_receiver_funding_wake_event"
     ],
     "originalLine": 3404,
     "async": true,
     "runtimeRequired": true,
-    "responsibility": "Wake the verifier after Receiver commit; carries no work payload.",
+    "responsibility": "Signal both Receiver worker events before awaited epoch rollover; carries no work payload.",
     "errors": [
       "HTTPException"
     ],
@@ -4972,7 +4977,8 @@
       "close_epoch_task": "Callable[..., Any]",
       "is_epoch_due": "Callable[..., Any]",
       "logger": "Any",
-      "read_epoch_state": "Callable[..., Any]"
+      "read_epoch_state": "Callable[..., Any]",
+      "_receiver_funding_wake_event": "Any"
     },
     "verification": {
       "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",

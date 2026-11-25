@@ -20,7 +20,7 @@ State flow:
 
 The TSN Node is the only service allowed to move work from `RECEIVED` to `VERIFIED`. Crankers can lease only `VERIFIED` work. All leases and transitions use Firestore transactions and monotonic state versions.
 
-Node can request one signed-deposit fast claim with `{nodeId, supportedKinds: ["AUTHORIZED_FUNDING"], fundingPhase: "SIGNED_DEPOSIT"}` at `POST /api/internal/node/work`. Receiver validates that exact filter, excludes message-only funding, and rechecks the phase in the claim transaction. Normal claims retain accounting priority and the existing shared-root controls; Node runs coordination and normal selection after each fast pass. No service configuration or stored-record conversion is required.
+Node requests disjoint funding phases with `{nodeId, supportedKinds: ["AUTHORIZED_FUNDING"], fundingPhase: "AUTHORIZATION" | "SIGNED_DEPOSIT"}` at `POST /api/internal/node/work`. Receiver validates the phase/kind combination and rechecks it in reclamation and claim transactions. Node runs signed verification independently from ordinary preparation/proving/accounting; its normal supported-kind list excludes funding. Cranker likewise uses disjoint funding/native supported kinds without changing Receiver authorization, shared-root or lease guards. Matching Receiver, Node and Cranker source must be loaded together; no configuration, program or stored-record conversion is required.
 
 ## Funded-note ingress and settlement projection
 
@@ -143,6 +143,12 @@ signature matches the current work, payload commitment, decision, and active
 Node lease. Configure the same public key in the Cranker so it can independently
 verify the receipt and the exact execution payload before submitting a
 transaction.
+
+## Receiver repository commands
+
+Run `npm run git:commit:push:all` from this directory to capture Receiver files and publish to [bigdreamsweb3/tsn-receiver](https://github.com/bigdreamsweb3/tsn-receiver) on `main`, matching this package's `repository.url`. Review the directory's changes before launching the command. In a protocol/workspace checkout, the helper keeps a separate publication history inside the enclosing Git metadata and leaves its branch and index intact. A standalone Receiver clone uses its own Git history; the helper is included in this package and requires no parent scripts.
+
+The first nested publication fetches the destination's existing `main` as its parent; an empty destination starts a Receiver root commit. Each publication mirrors the nonignored Receiver directory, including deletions. Remote-only files disappear from the resulting snapshot if they are absent locally. A failed push retains its local Receiver commit for retry; non-fast-forward updates require reconciliation and are never forced. `npm run git:pull:all` fetches only Receiver tracking metadata without merging or replacing source files. Secrets and local state remain excluded by this directory's ignore rules and private-filename checks.
 
 ## Local verification
 

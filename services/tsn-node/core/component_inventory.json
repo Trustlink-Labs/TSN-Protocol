@@ -11,8 +11,8 @@
     "productionFunctions": 408,
     "verificationToolsFiles": 7,
     "verificationToolsFunctions": 5,
-    "testsFiles": 376,
-    "testsFunctions": 275
+    "testsFiles": 379,
+    "testsFunctions": 278
   },
   "productionCoverage": {
     "files": 583,
@@ -22,7 +22,7 @@
     "originalServerContractEntries": 147,
     "missingServerContractFiles": [],
     "testComponentEntries": 228,
-    "newComponentTestFunctions": 47,
+    "newComponentTestFunctions": 50,
     "contractVerificationStatuses": {
       "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED": 100,
       "TEST_SOURCE_REFERENCES_WITHOUT_DIRECT_CALL": 13,
@@ -3836,7 +3836,7 @@
       "functions": [
         {
           "name": "wake_receiver_verification",
-          "line": 20,
+          "line": 21,
           "async": true,
           "verification": {
             "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -18470,7 +18470,7 @@
       "functions": [
         {
           "name": "lifespan",
-          "line": 33,
+          "line": 34,
           "async": true,
           "verification": {
             "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -26311,7 +26311,7 @@
       "functions": [
         {
           "name": "claim_receiver_work",
-          "line": 21,
+          "line": 22,
           "async": true,
           "verification": {
             "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -26571,7 +26571,7 @@
       "functions": [
         {
           "name": "receiver_verification_worker",
-          "line": 24,
+          "line": 25,
           "async": true,
           "verification": {
             "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -26925,7 +26925,7 @@
       "functions": [
         {
           "name": "_verify_and_report_receiver_work",
-          "line": 26,
+          "line": 27,
           "async": true,
           "verification": {
             "status": "FULL_SUITE_ONLY_INDIVIDUAL_COVERAGE_UNMEASURED",
@@ -27024,6 +27024,14 @@
         {
           "module": "typing",
           "symbol": "Protocol",
+          "alias": null,
+          "localFile": null,
+          "localImport": false,
+          "relativeImport": false
+        },
+        {
+          "module": "time",
+          "symbol": "module",
           "alias": null,
           "localFile": null,
           "localImport": false,
@@ -56621,6 +56629,6 @@
     "forbiddenProductionPatterns": [],
     "topLevelImportCycles": [],
     "missingTestComponentTargets": [],
-    "method": "November 24: all Python files parsed and one-function invariant checked. Prior import/symbol/cycle findings retain their November 22 audit scope; see verification record for runtime imports/tests."
+    "method": "November 25: every current Python file parsed and one-function invariant checked; counts and definition lines refreshed. Existing import/symbol/cycle findings retain their recorded audit scope. Final offline suite verifies runtime imports and synthetic behavior; no new complete dependency-cycle audit is claimed."
   }
 }

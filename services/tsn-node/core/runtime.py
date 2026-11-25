@@ -323,6 +323,7 @@ class NodeRuntime:
     _store: Any = None
     _vault_liquidity_cache: Any = None
     _receiver_wake_event: Any = None
+    _receiver_funding_wake_event: Any = None
     _private_coordination_pending: bool = False
     _vault_liquidity_lock: Any = field(default_factory=asyncio.Lock)
 
