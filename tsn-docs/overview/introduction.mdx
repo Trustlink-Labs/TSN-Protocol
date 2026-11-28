@@ -1,15 +1,19 @@
 ---
-title: "Build confidential payments with TSN"
+title: "A private payment identity for Web3"
 sidebarTitle: "Overview"
-description: "Add confidential payments to your app with 10-digit payment identities and wallet-controlled approvals."
+description: "Create a 10-digit TIN to send and receive confidential payments in apps that integrate TSN."
 mode: "wide"
 ---
 
-Give customers the familiarity of mobile money with a 10-digit **Transfer Identity Number (TIN)**. Use it for checkout, invoices, or person-to-person payments. The recipient shares their TIN and keeps their wallet address out of the payment form.
+You can create a 10-digit **Transfer Identity Number (TIN)** in any Web3 app that offers TSN, including dApps, wallets, and crypto payment systems. Use your TIN like a mobile money number. Share it to get paid, or pay another TIN from your confidential balance. You keep your wallet keys and approve outgoing payments.
 
-Customers approve payments from non-custodial wallets and keep their signing keys. TSN enforces settlement on a decentralized chain while keeping TIN balances and individual settlement amounts confidential. [Privacy and data handling](/security/threat-model)
+Anyone who knows your wallet address can look up its public transaction history and watch for new activity. Your TIN keeps your receiving wallet address out of checkout. TSN settles on a decentralized chain while keeping TIN balances and individual settlement amounts confidential. [Privacy and data handling](/security/threat-model)
+
+TSN is also building a way to pay a wallet address from a TIN balance. [Supported flows and networks](/about/current-technology)
 
 ## Get started
+
+Use the TSN SDK to add TIN creation, payment approvals, and status checks to your app.
 
 <CardGroup cols={2}>
   <Card title="Install the TSN SDK" icon="download" href="/sdk/getting-started">
